@@ -1,0 +1,56 @@
+@{ ViewData["Title"] = "Профіль"; }
+
+<div class="section-heading">
+    <h1>Профіль користувача</h1>
+    <p>Інформація про обліковий запис, з яким виконано вхід до бібліотечної системи.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="profile-card">
+            <h3>👤 Дані читача</h3>
+            <p><strong>Ім'я користувача:</strong> @User.Identity?.Name</p>
+            <p><strong>Статус входу:</strong> @(User.Identity?.IsAuthenticated == true ? "авторизований" : "гість")</p>
+
+            @foreach (var claim in User.Claims)
+            {
+                if (claim.Type.Contains("name") || claim.Type.Contains("email") || claim.Type.Contains("preferred_username"))
+                {
+                    <p><strong>@claim.Type.Split('/').Last():</strong> @claim.Value</p>
+                }
+            }
+
+            <div class="book-card-actions mt-4">
+                <a asp-action="Catalog" class="library-btn-secondary">До каталогу</a>
+                <a asp-action="Logout" class="library-btn-primary">Вийти</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="claims-card">
+            <h3>🔑 Claims з Keycloak</h3>
+            <p>Нижче показано claims, які були передані після успішної автентифікації.</p>
+
+            <div class="claims-table-wrapper mt-3">
+                <table class="table table-striped table-sm align-middle">
+                    <thead>
+                    <tr>
+                        <th>Тип</th>
+                        <th>Значення</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var claim in User.Claims)
+                    {
+                        <tr>
+                            <td style="font-size: .82rem;">@claim.Type</td>
+                            <td style="font-size: .82rem;">@claim.Value</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

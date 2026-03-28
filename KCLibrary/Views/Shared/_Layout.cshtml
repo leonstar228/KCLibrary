@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — KCLibrary</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">📚 KCLibrary</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">Головна</a>
+                    <a class="nav-link" asp-controller="Home" asp-action="Catalog">Каталог</a>
+                    <a class="nav-link" asp-controller="Home" asp-action="Profile">Профіль</a>
+
+                    @if (User.IsInRole("superadmin"))
+                    {
+                        <a class="nav-link" asp-controller="Home" asp-action="SuperAdmin">Адмін-панель</a>
+                    }
+
+                    @if (User.IsInRole("client"))
+                    {
+                        <a class="nav-link" asp-controller="Home" asp-action="Client">Читач</a>
+                    }
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="nav-link library-btn-secondary px-3 py-2 mt-2 mt-lg-0" asp-controller="Home" asp-action="Logout">Вийти</a>
+                    }
+                    else
+                    {
+                        <a class="nav-link library-btn-primary px-3 py-2 mt-2 mt-lg-0 text-white" asp-controller="Home" asp-action="Catalog">Увійти</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="container page-shell">
+        @RenderBody()
+    </div>
+</main>
+
+<footer class="footer-library">
+    <div class="container">
+        © 2026 KCLibrary — сучасний простір для читачів, бібліотекарів і адміністраторів.
+    </div>
+</footer>
+
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,47 @@
+@{ ViewData["Title"] = "Адмін-панель"; }
+
+<div class="section-heading">
+    <h1>Адмін-панель бібліотеки</h1>
+    <p>Сторінка доступна лише для користувачів із роллю <strong>superadmin</strong>.</p>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stats-card">
+            <h2>1 240</h2>
+            <p>книг у фонді</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stats-card">
+            <h2>318</h2>
+            <p>активних читачів</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stats-card">
+            <h2>57</h2>
+            <p>нових видач за тиждень</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="info-card">
+            <h3>Що може адміністратор</h3>
+            <p>Керувати ролями, перевіряти доступ, контролювати облікові записи, переглядати статистику бібліотеки та адмініструвати вхід через Keycloak.</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="info-card">
+            <h3>Оперативна інформація</h3>
+            <p>Сьогодні в системі авторизовано 14 користувачів, з них 2 адміністратори, 10 читачів і 2 працівники бібліотеки.</p>
+        </div>
+    </div>
+</div>
+
+<div class="book-card-actions mt-4">
+    <a asp-action="Index" class="library-btn-secondary">На головну</a>
+    <a asp-action="Catalog" class="library-btn-primary">До каталогу</a>
+</div>

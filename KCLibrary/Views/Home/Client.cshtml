@@ -1,0 +1,26 @@
+@{ ViewData["Title"] = "Кабінет читача"; }
+
+<div class="section-heading">
+    <h1>Кабінет читача</h1>
+    <p>Сторінка доступна для користувачів з роллю <strong>client</strong>.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="notice-card">
+            <h3>Мої можливості</h3>
+            <p>Читач може переглядати каталог, відкривати власний профіль, бачити основні бібліотечні дані та працювати з авторизованою частиною сайту.</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="notice-card">
+            <h3>Рекомендовано до читання</h3>
+            <p>Спробуйте відкрити каталог і звернути увагу на книги «1984», «Маленький принц», «Лісова пісня» та «Тигролови».</p>
+        </div>
+    </div>
+</div>
+
+<div class="book-card-actions mt-4">
+    <a asp-action="Catalog" class="library-btn-primary">Перейти до каталогу</a>
+    <a asp-action="Index" class="library-btn-secondary">На головну</a>
+</div>

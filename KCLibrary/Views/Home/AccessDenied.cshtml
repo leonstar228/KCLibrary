@@ -1,0 +1,10 @@
+@{ ViewData["Title"] = "Доступ заборонено"; }
+
+<div class="access-denied-box notice-card">
+    <h3>⛔ Доступ заборонено</h3>
+    <p>У поточного користувача немає прав для відкриття цієї сторінки бібліотечної системи.</p>
+    <div class="book-card-actions justify-content-center mt-4">
+        <a asp-action="Index" class="library-btn-secondary">На головну</a>
+        <a asp-action="Catalog" class="library-btn-primary">До каталогу</a>
+    </div>
+</div>

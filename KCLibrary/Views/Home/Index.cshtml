@@ -1,0 +1,80 @@
+@{ ViewData["Title"] = "Головна"; }
+
+<div class="hero-library">
+    <h1>Ласкаво просимо до KCLibrary</h1>
+    <p>
+        Бібліотечна система допомагає швидко знаходити книги, переглядати каталог,
+        працювати з читацькими профілями та керувати ролями через авторизацію Keycloak.
+    </p>
+
+    <div class="d-flex gap-3 flex-wrap mt-4">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-action="Catalog" class="library-btn-primary">Перейти до каталогу</a>
+            <a asp-action="Profile" class="library-btn-secondary">Мій профіль</a>
+        }
+        else
+        {
+            <a asp-action="Catalog" class="library-btn-primary">Увійти та відкрити каталог</a>
+            <a asp-action="AccessDenied" class="library-btn-secondary">Перевірити доступ</a>
+        }
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3>Зручний каталог</h3>
+            <p>Усі книги подано в зрозумілому форматі з жанром, коротким описом та орієнтовним статусом доступності.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">🪪</div>
+            <h3>Профіль читача</h3>
+            <p>Після входу можна переглядати дані користувача, claims та ролі, отримані через Keycloak.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon">🏛️</div>
+            <h3>Ролі та керування</h3>
+            <p>Для клієнтів і суперадміністраторів доступні окремі сторінки з різним наповненням і рівнем доступу.</p>
+        </div>
+    </div>
+</div>
+
+<hr class="divider-soft" />
+
+<div class="section-heading">
+    <h2>Популярні книги цього тижня</h2>
+    <p>Демонстраційне наповнення для бібліотечного каталогу.</p>
+</div>
+
+<div class="row g-4">
+    @{
+        var books = new[]
+        {
+            ("1984", "Антиутопія", "Джордж Орвелл", "Доступна"),
+            ("Маленький принц", "Філософська казка", "Антуан де Сент-Екзюпері", "Доступна"),
+            ("Тіні забутих предків", "Українська класика", "Михайло Коцюбинський", "На руках"),
+            ("Відьмак. Останнє бажання", "Фентезі", "Анджей Сапковський", "Доступна")
+        };
+    }
+
+    @foreach (var (title, genre, author, status) in books)
+    {
+        <div class="col-md-6 col-lg-3">
+            <div class="book-card">
+                <div class="book-badge">@genre</div>
+                <h3>@title</h3>
+                <div class="book-meta">Автор: @author</div>
+                <p>Статус у фонді: <strong>@status</strong></p>
+                <div class="book-card-actions">
+                    <a asp-action="Catalog" class="library-btn-secondary w-100">Перейти до каталогу</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
